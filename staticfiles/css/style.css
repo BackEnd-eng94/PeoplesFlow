@@ -1,0 +1,328 @@
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #F4F1FC;
+    color: #30254B;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.dashboard {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #FFFFFF;
+    padding: 18px 24px;
+
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(50, 30, 90, 0.04);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #7049DB;
+    color: #FFFFFF;
+
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.brand-details h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #30254B;
+    letter-spacing: -0.3px;
+}
+
+.brand-details p {
+    font-size: 12px;
+    color: #9188A3;
+    margin-top: 3px;
+}
+
+.admin-label {
+    background: #EEE8FF;
+    color: #7049DB;
+
+    padding: 9px 16px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+main {
+    margin-top: 35px;
+}
+
+
+/* ========================================
+   EMPLOYEE DIRECTORY
+======================================== */
+
+.employee-section {
+    background: #FFFFFF;
+
+    padding: 28px;
+    border-radius: 18px;
+
+    box-shadow: 0 4px 20px rgba(50, 30, 90, 0.04);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #30254B;
+
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #9188A3;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+button {
+    border: none;
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.primary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #7049DB;
+    color: #FFFFFF;
+
+    padding: 12px 19px;
+
+    box-shadow: 0 4px 10px rgba(112, 73, 219, 0.15);
+}
+
+.primary-button span {
+    font-size: 19px;
+    margin-right: 6px;
+    line-height: 1;
+}
+
+.primary-button:hover {
+    background: #5934C2;
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 14px rgba(112, 73, 219, 0.25);
+}
+
+.primary-button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(112, 73, 219, 0.2);
+    outline-offset: 2px;
+}
+
+
+/* ========================================
+   SEARCH PANEL
+======================================== */
+
+.search-panel {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search-panel input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    border: 1px solid #E8E3F1;
+    border-radius: 9px;
+
+    background: #FAF9FC;
+    color: #30254B;
+
+    font-size: 13px;
+    outline: none;
+
+    transition: all 0.2s ease;
+}
+
+.search-panel input::placeholder {
+    color: #A49BB4;
+}
+
+.search-panel input:focus {
+    border-color: #8965E8;
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 3px rgba(112, 73, 219, 0.10);
+}
+
+
+/* ========================================
+   EMPLOYEE TABLE
+======================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #F8F6FC;
+}
+
+th {
+    padding: 16px;
+
+    color: #817797;
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+td {
+    padding: 17px 16px;
+
+    border-bottom: 1px solid #F0EDF5;
+
+    font-size: 13px;
+    color: #514766;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #FAF8FF;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 950px) {
+
+    .search-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .dashboard {
+        padding: 16px;
+    }
+
+    .topbar {
+        padding: 15px 17px;
+    }
+
+    .employee-section {
+        padding: 19px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .primary-button {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 13px 11px;
+    }
+
+}

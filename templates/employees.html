@@ -1,0 +1,117 @@
+
+
+{% extends "main.html" %}
+
+
+        <!-- Main content -->
+    {% block content %}
+        <main>
+
+            <section class="employee-section">
+
+                <!-- Section heading -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Employee directory</h2>
+                        <p>View and manage your team</p>
+                    </div>
+
+                </div>
+
+                
+
+                <!-- Search filters -->
+
+                <div class="search-panel">
+
+                    <input
+                        type="text"
+                        id="employee-name"
+                        placeholder="Search by name..."
+                    >
+
+                    <input
+                        type="text"
+                        id="position"
+                        placeholder="Search by position..."
+                    >
+
+                    <input
+                        type="number"
+                        id="min-salary"
+                        placeholder="Minimum salary"
+                    >
+
+                    <input
+                        type="number"
+                        id="max-salary"
+                        placeholder="Maximum salary"
+                    >
+
+                    <button class="primary-button" id="search-button">
+                        Search
+                    </button>
+
+                </div>
+
+                <!-- Employee table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Position</th>
+                                <th>Salary (GBP)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employee-table">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class = "add-employee">   
+
+                    <input
+                        type = "number"
+                        id = "add-employee-id"
+                        placeholder="employee id... (integer)"
+                    >
+
+                    <input
+                        type = "text"
+                        id = "add-employee-name"
+                        placeholder="employee name... (string)"
+                    >
+
+                    <input
+                        type = "text"
+                        id = "add-employee-position"
+                        placeholder = "employee position... (string)"
+                    >
+
+                    <input
+                        type = "number"
+                        id = "add-employee-salary"
+                        placeholder = "employee salary... (salary)"
+                    >
+
+                    <button class="primary-button" id="add-employee-button">
+                        <span>+</span>
+                        Add employee
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+    {% endblock content %}

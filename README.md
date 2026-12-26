@@ -10,7 +10,7 @@ Employee management application built with Python, FastAPI and JavaScript.
 - Dynamic employee table
 
 ## Technologies
-- Python 3.12.5
+- Python 
 - FastAPI
 - JavaScript
 - HTML

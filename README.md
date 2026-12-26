@@ -1,6 +1,6 @@
 # PeopleFlow
 
-Employee management application built with Python, FastAPI and JavaScript.
+I have built an Employee management application with Python, FastAPI and JavaScript.
 
 ## Features
 - View employees

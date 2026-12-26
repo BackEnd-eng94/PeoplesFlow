@@ -9,7 +9,7 @@ I have built an Employee management application with Python, FastAPI and JavaScr
 - Filter by salary range
 - Dynamic employee table
 
-## Technologies
+## My stack here
 - Python 
 - FastAPI
 - JavaScript

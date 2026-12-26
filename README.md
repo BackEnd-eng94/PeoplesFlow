@@ -75,7 +75,6 @@ Open:
 
 Currently uses an in-memory Python list. Employee records reset when the application restarts.
 
-PostgreSQL integration planned.
 
 ## Author
 

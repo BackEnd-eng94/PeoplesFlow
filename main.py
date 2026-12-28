@@ -33,36 +33,43 @@ app= FastAPI()
 
 templates = Jinja2Templates(directory = "templates")
 
-app.mount("/static", StaticFiles(directory = "staticfiles"), name = "static")
 
+app.mount("/static", StaticFiles(directory = "staticfiles"), name = "static")
+# Finds the /static to mount on with StaticFiles directory as "staticfiles"
 
 @app.get("/")
 def home(request: Request):
     return templates.TemplateResponse(request= request, name = 'employees.html')
+    # use the request object as passed and validated and return a rendered 'employees.html'
 
 @app.get("/employees/page")
 def employees_page(request: Request):
     return templates.TemplateResponse(request = request, name = 'employees.html')
+    #  fetch the employees page and pass the request to render 'employees.html'
 
+
+# I created an Employee class which is a inherits from BaseModel class
+# this approach is useful for input validation
 class Employee(BaseModel):
 
     name: str
     position: str
     salary: float 
 
+# very simple, develops the "/employees/" API. When script.js applies const response = await fetch("/employees"), FastAPI returns employees
 @app.get("/employees/", status_code = 200)
 def get_employees():
     return employees
 
+# here is where i got really creative. this is an optional search API, any argument here is optional hence employee_name str | None = None, ... 
 @app.get("/employees/advanced_search")
 def advanced_employee_search(employee_name: str | None = None, position: str | None = None, min_salary: float | None = None , max_salary: float | None = None):
 
     search = []
 
-    for employee in employees:
-
-        if employee_name is not None and employee_name.lower().strip() not in employee["name"].lower():
-            continue
+    for employee in employees:  # over here i check if the employee name partially matches the search term while ignoring case and skip those that don't
+        if employee_name is not None and employee_name.lower().strip() not in employee["name"].lower(): 
+            continue # everytime an employee gets rejected by search continue to the next employee
 
         if position is not None and position.lower().strip() not in employee["position"].lower():
             continue
@@ -77,7 +84,7 @@ def advanced_employee_search(employee_name: str | None = None, position: str | N
 
     return search
 
-
+# developed the employee API. the decorator function here accepts employee_id with int type hint and uses the employee_id for URL routing
 @app.get("/employees/{employee_id}", status_code = 200)
 def get_employee(employee_id: int):
 
@@ -100,8 +107,9 @@ def add_employee(employee: Employee):
     employees.append(new_employee)
     return new_employee
 
-class EmployeePromotion(BaseModel):
 
+class EmployeePromotion(BaseModel): # to promote an employee only require two arguments which i modelled and validate here 
+                                    #  i created EmployeePromition class that inherits from BaseModel and lets me validate position and salary here.
     position: str
     salary: float
 
@@ -189,9 +197,9 @@ class Employees(BaseModel):
 def salary_statistics():
 
     
-    statistics = {}
+    statistics = {} # initialized empty list
 
-    total_salary = 0
+    total_salary = 0 # initialized the variable
 
     salary_list = []
 
@@ -200,7 +208,8 @@ def salary_statistics():
     for employee in employees:
         total_salary = total_salary + employee["salary"]
 
-    if total_employees != 0:
+   # here i showcase effective null handling to avoid divide by zero error
+    if total_employees != 0:   
         average_salary_float = total_salary/total_employees
 
         statistics["average_salary"] = average_salary_float
@@ -227,65 +236,20 @@ def salary_statistics():
 
     return statistics
 
-print(salary_statistics())
-
-
-
 @app.get("/employees/department_statistics", status_code = 200 )
 def department_statistics():
-    frequency_map = {}
+    frequency_map = {}    # here i have initiated a frequency map, initally empty, i use this to track how many times each department is occuring in the employees list of dictionaries.
 
-    for employee in employees:
+    for employee in employees: #for each employee if the value of the position key is not in the frequency map, then i initialize it
         if employee["position"] not in frequency_map:
-            frequency_map[employee["position"]] = 1
-        else:
+            frequency_map[employee["position"]] = 1  # initialized the frequency map with the key employee["position"] and a value of 1 
+        else:                                        # else add 1 to the value of the frequency_map employee["position"] 
             frequency_map[employee["position"]] = frequency_map[employee["position"]] +  1
-    return frequency_map 
-
-
-
-
-# @app.get("/employees/top_paid", status_code = 200)
-# def top_paid():
-
-
-       # id and salary
-#     if len(employees) >=3:
-#         salaries = []
-#         for employee in employees:
-#             salaries.append(employee["salary"]) 
-
-#         salaries_sorted = sorted(salaries, reverse = True)
-
-#         salaries_unique = []
-
-#         for salary in salaries_sorted:
-#             if salary not in salaries_unique:
-#                 salaries_unique.append(salary)
-
-#             else:
-#                 pass
-
-
-#         employees_salarywise =[]
-#         for salary in salaries_unique:
-#             for employee in employees:
-#                 if employee["salary"] == salary:
-#                     employees_salarywise.append(employee)
-
-#         return employees_salarywise[:3]
-
-#     elif len(employees)<3 and len(employees)>0:
-#         return employees
-
-#     else:
-#         return None
-
-# print(top_paid())
+    return frequency_map   # and the result is a frequency map of each position or departments
 
 @app.get("/employees/top_paid", status_code = 200)
 def top_paid():
-
+                        # here i derive the key with the lambda function on the basis of salary and then sort the whole list of dictionaries, reverse = True for descending order by salary
     sorted_employees = sorted(employees, key = lambda employee: employee["salary"] , reverse = True)
     if len(employees) >= 3:
         return sorted_employees[:3]
@@ -293,32 +257,6 @@ def top_paid():
         return sorted_employees
     else:
         return None
-
-
-print(top_paid())
-
-@app.get("/employees/advanced_search")
-def advanced_employee_search(employee_name: str | None = None, position: str | None = None, min_salary: float | None = None , max_salary: float | None = None):
-
-    search = []
-
-    for employee in employees:
-
-        if employee_name is not None and employee["name"] != employee_name:
-            continue
-
-        if position is not None and employee["position"] != position:
-            continue
-
-        if min_salary is not None and employee["salary"] < min_salary:
-            continue
-
-        if max_salary is not None and employee["salary"] > max_salary:
-            continue
-
-        search.append(employee)
-
-    return search
 
 
 
